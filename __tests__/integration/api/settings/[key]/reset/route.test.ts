@@ -65,7 +65,7 @@ describe('POST /api/settings/[key]/reset', () => {
 
       // ACT
       const { POST } = await import('@/app/api/settings/[key]/reset/route');
-      const response = await POST(request, { params: { key: 'sync.schedule' } });
+      const response = await POST(request, { params: Promise.resolve({ key: 'sync.schedule' }) });
       const data = await response.json();
 
       // ASSERT
@@ -91,7 +91,7 @@ describe('POST /api/settings/[key]/reset', () => {
 
       // ACT
       const { POST } = await import('@/app/api/settings/[key]/reset/route');
-      const response = await POST(request, { params: { key: 'sync.schedule' } });
+      const response = await POST(request, { params: Promise.resolve({ key: 'sync.schedule' }) });
       const data = await response.json();
 
       // ASSERT
@@ -117,7 +117,7 @@ describe('POST /api/settings/[key]/reset', () => {
 
       // ACT
       const { POST } = await import('@/app/api/settings/[key]/reset/route');
-      await POST(request, { params: { key: 'sync.schedule' } });
+      await POST(request, { params: Promise.resolve({ key: 'sync.schedule' }) });
 
       // ASSERT
       expect(protectRouteWithRole).toHaveBeenCalledWith('SUPERADMIN');
@@ -147,7 +147,7 @@ describe('POST /api/settings/[key]/reset', () => {
 
       // ACT
       const { POST } = await import('@/app/api/settings/[key]/reset/route');
-      const response = await POST(request, { params: { key: 'sync.schedule' } });
+      const response = await POST(request, { params: Promise.resolve({ key: 'sync.schedule' }) });
       const data = await response.json();
 
       // ASSERT
@@ -184,7 +184,7 @@ describe('POST /api/settings/[key]/reset', () => {
 
       // ACT
       const { POST } = await import('@/app/api/settings/[key]/reset/route');
-      const response = await POST(request, { params: { key: 'sync.enabled' } });
+      const response = await POST(request, { params: Promise.resolve({ key: 'sync.enabled' }) });
       const data = await response.json();
 
       // ASSERT
@@ -217,7 +217,7 @@ describe('POST /api/settings/[key]/reset', () => {
 
       // ACT
       const { POST } = await import('@/app/api/settings/[key]/reset/route');
-      const response = await POST(request, { params: { key: 'sync.schedule' } });
+      const response = await POST(request, { params: Promise.resolve({ key: 'sync.schedule' }) });
       const data = await response.json();
 
       // ASSERT

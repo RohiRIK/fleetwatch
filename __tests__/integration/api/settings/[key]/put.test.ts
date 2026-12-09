@@ -67,7 +67,7 @@ describe('PUT /api/settings/[key]', () => {
 
       // ACT
       const { PUT } = await import('@/app/api/settings/[key]/route');
-      const response = await PUT(request, { params: { key: 'sync.schedule' } });
+      const response = await PUT(request, { params: Promise.resolve({ key: 'sync.schedule' }) });
       const data = await response.json();
 
       // ASSERT
@@ -94,7 +94,7 @@ describe('PUT /api/settings/[key]', () => {
 
       // ACT
       const { PUT } = await import('@/app/api/settings/[key]/route');
-      const response = await PUT(request, { params: { key: 'sync.schedule' } });
+      const response = await PUT(request, { params: Promise.resolve({ key: 'sync.schedule' }) });
       const data = await response.json();
 
       // ASSERT
@@ -127,7 +127,7 @@ describe('PUT /api/settings/[key]', () => {
 
       // ACT
       const { PUT } = await import('@/app/api/settings/[key]/route');
-      const response = await PUT(request, { params: { key: 'sync.schedule' } });
+      const response = await PUT(request, { params: Promise.resolve({ key: 'sync.schedule' }) });
       const data = await response.json();
 
       // ASSERT
@@ -163,7 +163,7 @@ describe('PUT /api/settings/[key]', () => {
 
       // ACT
       const { PUT } = await import('@/app/api/settings/[key]/route');
-      const response = await PUT(request, { params: { key: 'sync.enabled' } });
+      const response = await PUT(request, { params: Promise.resolve({ key: 'sync.enabled' }) });
       const data = await response.json();
 
       // ASSERT
@@ -198,7 +198,7 @@ describe('PUT /api/settings/[key]', () => {
 
       // ACT
       const { PUT } = await import('@/app/api/settings/[key]/route');
-      const response = await PUT(request, { params: { key: 'notifications.email.recipients' } });
+      const response = await PUT(request, { params: Promise.resolve({ key: 'notifications.email.recipients' }) });
       const data = await response.json();
 
       // ASSERT
@@ -230,7 +230,7 @@ describe('PUT /api/settings/[key]', () => {
 
       // ACT
       const { PUT } = await import('@/app/api/settings/[key]/route');
-      const response = await PUT(request, { params: { key: 'sync.schedule' } });
+      const response = await PUT(request, { params: Promise.resolve({ key: 'sync.schedule' }) });
       const data = await response.json();
 
       // ASSERT
@@ -257,7 +257,7 @@ describe('PUT /api/settings/[key]', () => {
 
       // ACT
       const { PUT } = await import('@/app/api/settings/[key]/route');
-      const response = await PUT(request, { params: { key: 'sync.schedule' } });
+      const response = await PUT(request, { params: Promise.resolve({ key: 'sync.schedule' }) });
       const data = await response.json();
 
       // ASSERT
@@ -284,7 +284,7 @@ describe('PUT /api/settings/[key]', () => {
 
       // ACT
       const { PUT } = await import('@/app/api/settings/[key]/route');
-      const response = await PUT(request, { params: { key: 'notifications.email.recipients' } });
+      const response = await PUT(request, { params: Promise.resolve({ key: 'notifications.email.recipients' }) });
       const data = await response.json();
 
       // ASSERT
@@ -317,7 +317,7 @@ describe('PUT /api/settings/[key]', () => {
 
       // ACT
       const { PUT } = await import('@/app/api/settings/[key]/route');
-      const response = await PUT(request, { params: { key: 'sync.schedule' } });
+      const response = await PUT(request, { params: Promise.resolve({ key: 'sync.schedule' }) });
       const data = await response.json();
 
       // ASSERT
