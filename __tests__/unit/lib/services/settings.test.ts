@@ -178,7 +178,7 @@ describe('Settings Service', () => {
       
       // ACT
       const { getSetting } = await import('@/lib/services/settings');
-      const result = await getSetting('nonexistent.key');
+      const result = await getSetting('nonexistent.key' as any);
       
       // ASSERT
       expect(result).toBeNull();

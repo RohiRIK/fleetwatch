@@ -63,7 +63,7 @@ describe('GET /api/settings/[key]', () => {
 
       // ACT
       const { GET } = await import('@/app/api/settings/[key]/route');
-      const response = await GET(request, { params: { key: 'sync.schedule' } });
+      const response = await GET(request, { params: Promise.resolve({ key: 'sync.schedule' }) });
       const data = await response.json();
 
       // ASSERT
@@ -87,7 +87,7 @@ describe('GET /api/settings/[key]', () => {
 
       // ACT
       const { GET } = await import('@/app/api/settings/[key]/route');
-      const response = await GET(request, { params: { key: 'sync.schedule' } });
+      const response = await GET(request, { params: Promise.resolve({ key: 'sync.schedule' }) });
       const data = await response.json();
 
       // ASSERT
@@ -111,7 +111,7 @@ describe('GET /api/settings/[key]', () => {
 
       // ACT
       const { GET } = await import('@/app/api/settings/[key]/route');
-      await GET(request, { params: { key: 'sync.schedule' } });
+      await GET(request, { params: Promise.resolve({ key: 'sync.schedule' }) });
 
       // ASSERT
       expect(protectRouteWithRole).toHaveBeenCalledWith('SUPERADMIN');
@@ -139,7 +139,7 @@ describe('GET /api/settings/[key]', () => {
 
       // ACT
       const { GET } = await import('@/app/api/settings/[key]/route');
-      const response = await GET(request, { params: { key: 'sync.schedule' } });
+      const response = await GET(request, { params: Promise.resolve({ key: 'sync.schedule' }) });
       const data = await response.json();
 
       // ASSERT
@@ -166,7 +166,7 @@ describe('GET /api/settings/[key]', () => {
 
       // ACT
       const { GET } = await import('@/app/api/settings/[key]/route');
-      const response = await GET(request, { params: { key: 'nonexistent.key' } });
+      const response = await GET(request, { params: Promise.resolve({ key: 'nonexistent.key' }) });
       const data = await response.json();
 
       // ASSERT
@@ -203,7 +203,7 @@ describe('GET /api/settings/[key]', () => {
 
       // ACT
       const { GET } = await import('@/app/api/settings/[key]/route');
-      const response = await GET(request, { params: { key: 'notifications.email.enabled' } });
+      const response = await GET(request, { params: Promise.resolve({ key: 'notifications.email.enabled' }) });
       const data = await response.json();
 
       // ASSERT
@@ -235,7 +235,7 @@ describe('GET /api/settings/[key]', () => {
 
       // ACT
       const { GET } = await import('@/app/api/settings/[key]/route');
-      const response = await GET(request, { params: { key: 'sync.schedule' } });
+      const response = await GET(request, { params: Promise.resolve({ key: 'sync.schedule' }) });
       const data = await response.json();
 
       // ASSERT
