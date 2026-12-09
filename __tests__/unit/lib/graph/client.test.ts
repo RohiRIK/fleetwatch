@@ -42,9 +42,9 @@ describe('Graph API Client', () => {
     mockGraphClient.api = apiMock;
     
     // Set environment variables
-    process.env.AZURE_AD_TENANT_ID = 'test-tenant';
-    process.env.AZURE_AD_CLIENT_ID = 'test-client';
-    process.env.AZURE_AD_CLIENT_SECRET = 'test-secret';
+    process.env.ENTRA_TENANT_ID = 'test-tenant';
+    process.env.ENTRA_CLIENT_ID = 'test-client';
+    process.env.ENTRA_CLIENT_SECRET = 'test-secret';
   });
 
   afterEach(() => {
@@ -90,14 +90,14 @@ describe('Graph API Client', () => {
 
     it('should throw error when credentials are missing', async () => {
       // ARRANGE
-      delete process.env.AZURE_AD_TENANT_ID;
+      delete process.env.ENTRA_TENANT_ID;
       
       // Reset module to force re-initialization
       vi.resetModules();
       
       // ACT & ASSERT
       const { getGraphClient } = await import('@/lib/graph/client');
-      expect(() => getGraphClient()).toThrow('Missing Azure AD credentials');
+      expect(() => getGraphClient()).toThrow('Missing Microsoft Entra ID credentials');
     });
   });
 

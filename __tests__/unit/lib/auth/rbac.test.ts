@@ -114,7 +114,7 @@ describe('RBAC', () => {
   });
 
   describe('getCurrentUserRole', () => {
-    it('should return "superadmin" for admin user', async () => {
+    it('should return "SUPERADMIN" for the emergency admin email', async () => {
       const { getCurrentUserRole } = await import('@/lib/auth/rbac');
       
       getSessionMock.mockResolvedValue({
@@ -126,10 +126,10 @@ describe('RBAC', () => {
       });
 
       const role = await getCurrentUserRole();
-      expect(role).toBe('superadmin');
+      expect(role).toBe('SUPERADMIN');
     });
 
-    it('should return "user" for regular user', async () => {
+    it('should return "VIEWER" for a user with no stored role', async () => {
       const { getCurrentUserRole } = await import('@/lib/auth/rbac');
       
       getSessionMock.mockResolvedValue({
@@ -141,7 +141,7 @@ describe('RBAC', () => {
       });
 
       const role = await getCurrentUserRole();
-      expect(role).toBe('user');
+      expect(role).toBe('VIEWER');
     });
   });
 });

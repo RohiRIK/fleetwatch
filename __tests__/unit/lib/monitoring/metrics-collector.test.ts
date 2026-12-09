@@ -30,7 +30,9 @@ describe('MetricsCollector', () => {
 
     it('should calculate response time percentiles', async () => {
       // Record various response times
-      const durations = [50, 100, 150, 200, 250, 300, 350, 400, 450, 500];
+      // 100 samples (10ms..1000ms) so p50 < p95 < p99 are distinct values;
+      // with only 10 samples p95 and p99 are both the max.
+      const durations = Array.from({ length: 100 }, (_, i) => (i + 1) * 10);
       
       for (const duration of durations) {
         await metricsCollector.recordRequest({
@@ -47,8 +49,8 @@ describe('MetricsCollector', () => {
       expect(metrics.responseTime.p50).toBeGreaterThan(0);
       expect(metrics.responseTime.p95).toBeGreaterThan(metrics.responseTime.p50);
       expect(metrics.responseTime.p99).toBeGreaterThan(metrics.responseTime.p95);
-      expect(metrics.responseTime.min).toBe(50);
-      expect(metrics.responseTime.max).toBe(500);
+      expect(metrics.responseTime.min).toBe(10);
+      expect(metrics.responseTime.max).toBe(1000);
     });
 
     it('should track successful vs failed requests', async () => {
