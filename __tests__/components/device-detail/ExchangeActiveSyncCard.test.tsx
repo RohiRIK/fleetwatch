@@ -65,9 +65,8 @@ describe('ExchangeActiveSyncCard', () => {
     const titleElements = screen.getAllByText('Exchange ActiveSync');
     expect(titleElements.length).toBeGreaterThanOrEqual(1);
     
-    // Check for "Not available" or "Unknown" text
-    const notAvailableElements = screen.queryAllByText(/Not available|Unknown/i);
-    expect(notAvailableElements.length).toBeGreaterThanOrEqual(2);
+    // With no data the card renders its explicit empty state instead of fields
+    expect(screen.getByText('No Exchange ActiveSync information available')).toBeInTheDocument();
   });
 
   it('should have appropriate email icon', () => {

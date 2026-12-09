@@ -27,8 +27,14 @@ vi.mock('next/navigation', () => ({
   useSearchParams: () => new URLSearchParams(),
 }));
 
-// Mock next-auth
+// Mock next-auth (v5: lib/auth/config.ts calls the default NextAuth() export)
 vi.mock('next-auth', () => ({
+  default: vi.fn(() => ({
+    handlers: { GET: vi.fn(), POST: vi.fn() },
+    auth: vi.fn(() => Promise.resolve(null)),
+    signIn: vi.fn(),
+    signOut: vi.fn(),
+  })),
   getServerSession: vi.fn(() => Promise.resolve({
     user: {
       id: 'test-user-id',

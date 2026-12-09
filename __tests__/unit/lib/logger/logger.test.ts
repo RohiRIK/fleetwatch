@@ -3,7 +3,14 @@
  * Tests for Winston logger functionality
  */
 
-import { describe, it, expect, beforeEach } from 'vitest';
+import { describe, it, expect, beforeEach, vi } from 'vitest';
+
+// These tests check the logger's synchronous store semantics. With REDIS_URL
+// set, the logger picks the Redis store, whose writes are fire-and-forget, so
+// reads race the writes. Use the in-memory store for this unit test.
+vi.hoisted(() => {
+  delete process.env.REDIS_URL;
+});
 import { log } from '@/lib/logger/logger';
 
 describe('Logger', () => {
