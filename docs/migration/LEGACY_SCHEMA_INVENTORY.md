@@ -24,7 +24,7 @@
 ### Storage Technology
 - **Database:** OpenSearch (Elasticsearch fork)
 - **Document Model:** Unified documents with nested objects
-- **Schema Files:** 11 TypeScript interface files in `legacy/api-ts/src/schemas/`
+- **Schema Files:** 11 TypeScript interface files in `legacy/api-ts/src/schemas/` (the `legacy/` folder was later removed from the repository; see git history)
 
 ### Design Philosophy
 - **Denormalization:** Heavily denormalized for query performance

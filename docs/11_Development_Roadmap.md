@@ -237,7 +237,7 @@ cd ..
 git clone https://github.com/your-org/device-inventory-legacy.git legacy-reference
 cd device-inventory-v2
 
-# Step 2: Create legacy reference folder
+# Step 2: Create legacy reference folder (removed from the repository later; see git history)
 mkdir -p legacy/fetcher
 mkdir -p legacy/api-ts
 
@@ -298,7 +298,7 @@ git push
 ```
 
 **Deliverables:**
-- [ ] Legacy code copied to `legacy/` folder for reference
+- [ ] Legacy code copied to `legacy/` folder for reference (later removed from the repository; see git history)
 - [ ] Migration mapping document created
 - [ ] Team can reference legacy code during migration
 

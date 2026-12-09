@@ -125,7 +125,7 @@ All closed issues (#19-40) have been moved to "Done" status on the project board
 - #15 - Remove Unused Vercel Starter Boilerplate
   - *Status*: ✅ COMPLETED (5 unused SVG files removed)
 - #17 - Audit and Archive Legacy Folder
-  - *Status*: Review legacy/docx folder contents
+  - *Status*: Review legacy/docx folder contents (legacy/ was later removed from the repository)
 
 ---
 

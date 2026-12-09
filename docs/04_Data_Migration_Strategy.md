@@ -722,7 +722,7 @@ pg_dump $POSTGRES_URL > backup-$(date +%Y%m%d).sql
 
 - ✅ Decommission legacy OpenSearch cluster
 - ✅ Remove OpenSearch dependencies from codebase
-- ✅ Archive migration scripts to `legacy/` folder
+- ✅ Archive migration scripts to `legacy/` folder (the folder was later removed from the repository; see git history)
 - ✅ Update documentation to reflect new architecture
 
 ---
