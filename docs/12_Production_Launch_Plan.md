@@ -1976,7 +1976,7 @@ git push origin main
 # 3. Update DNS to point back to legacy system
 # 4. Investigate issue in development
 
-docker-compose -f legacy/docker-compose.yml up -d
+docker-compose -f legacy/docker-compose.yml up -d  # legacy/ was removed from the repository; see git history
 ```
 
 **Communication During Rollback:**

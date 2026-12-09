@@ -194,7 +194,7 @@ git push origin main
 ### Option 3: Revert to Legacy (1 hour)
 ```bash
 # Restart legacy Docker containers
-docker-compose -f legacy/docker-compose.yml up -d
+docker-compose -f legacy/docker-compose.yml up -d  # legacy/ was removed from the repository; see git history
 ```
 
 ---
