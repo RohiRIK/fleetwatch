@@ -1976,8 +1976,13 @@ git push origin main
 # 3. Update DNS to point back to legacy system
 # 4. Investigate issue in development
 
-docker-compose -f legacy/docker-compose.yml up -d  # legacy/ was removed from the repository; see git history
+# 0. Restore legacy/ from git history (it was removed from the repository)
+git checkout b6154fd -- legacy/
+#    and recreate legacy/.env (it is not in git); make sure the legacy images are still available
+docker-compose -f legacy/docker-compose.yml up -d
 ```
+
+> Note: `legacy/` was removed from this repository, so this rollback now depends on git history and on recreating `legacy/.env`. The 1-hour estimate may no longer hold.
 
 **Communication During Rollback:**
 - Notify all users via email/Slack
